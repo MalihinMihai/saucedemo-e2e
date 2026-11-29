@@ -9,6 +9,7 @@ class CheckoutPage:
         self.zip_code_input = page.locator("[data-test='postalCode']")
         self.continue_button = page.locator("[data-test='continue']")
         self.finish_button = page.locator("[data-test='finish']")
+        self.finish_message = page.locator("[data-test='title']")
 
 
     def fill_information(self, first_name: str, last_name: str, zip_code: str):
@@ -19,3 +20,6 @@ class CheckoutPage:
 
     def finish_order(self):
         self.finish_button.click()
+
+    def checkout_completed(self):
+        return self.finish_message
