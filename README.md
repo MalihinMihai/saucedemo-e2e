@@ -20,13 +20,35 @@ End-to-end UI test suite for [SauceDemo](https://www.saucedemo.com) built with *
 ## Quick Start
 
 ```bash
-cd saucedemo
-python3 -m venv .venv && source .venv/bin/activate
+# 1. Create and activate virtual environment
+python3 -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+
+# 2. Install dependencies and Playwright browser
 pip install -r requirements.txt
-playwright install
-cp .env.example .env   # set SAUCE_USER and SAUCE_PASSWORD
-pytest
+playwright install chromium  # On Linux CI: playwright install --with-deps chromium
+
+# 3. Configure environment variables
+cp .env.example .env
 ```
 
-* Run regression suite: `pytest -m regression`
-* Run in parallel: `pytest -n auto`
+Update `.env` with valid SauceDemo credentials:
+
+```env
+SAUCE_USER=standard_user
+SAUCE_PASSWORD=secret_sauce
+```
+
+## Running Tests & Generating Reports
+
+* **Run all tests:** `pytest`
+* **Run regression suite:** `pytest -m regression`
+* **Run in parallel:** `pytest -n auto`
+* **Generate a self-contained HTML test report:**
+  ```bash
+  pytest -v --html=report.html --self-contained-html
+  ```
+
+## Test Report
+
+![SauceDemo UI Test Report](docs/test-report.png)
